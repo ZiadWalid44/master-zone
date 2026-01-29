@@ -489,7 +489,14 @@ const App = () => {
     window.scrollTo(0,0); 
     setView('auth'); 
   };
-  const handleLogin = (data) => { setUserData(data); setView('dashboard'); };
+  const handleLogin = (data) => { 
+    // التعديل السحري: امسح الداتا القديمة فوراً عند الدخول
+    localStorage.removeItem('masterzone_inventory');
+    localStorage.removeItem('masterzone_contracts');
+    
+    setUserData(data); 
+    setView('dashboard'); 
+  };
   const handleLogout = () => { setUserData(null); setView('landing'); };
 
   if (view === 'auth') return <AuthScreen onComplete={handleLogin} />;
